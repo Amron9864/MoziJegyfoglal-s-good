@@ -83,6 +83,7 @@ namespace MoziJegyfoglalás
                     Console.WriteLine($"{i+1} hely: O   Ára: {HelyAra(i + 1)} Ft");
                 }
             }
+            Console.WriteLine();
         }
 
         // 2. FELADAT – 25 pont
