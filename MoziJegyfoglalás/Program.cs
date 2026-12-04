@@ -17,6 +17,7 @@ namespace MoziJegyfoglalás
 
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine();
                 Console.WriteLine("========== MOZI – HELYFOGLALÁS ==========");
                 Console.WriteLine("1. Helyek megjelenítése");
