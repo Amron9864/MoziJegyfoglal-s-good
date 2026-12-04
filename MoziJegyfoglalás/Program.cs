@@ -83,13 +83,28 @@ namespace MoziJegyfoglalás
                     Console.WriteLine($"{i+1} hely: O   Ára: {HelyAra(i + 1)} Ft");
                 }
             }
-            Console.WriteLine();
         }
 
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
             Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            int helyszam = SzamBekeres("Kérem a helyszámot: ");
+            if (helyszam > 20 || helyszam < 1)
+            {
+                Console.WriteLine("Hiba! 1 és 20 közötti számot kell megadni.");
+                return;
+            }
+            if (Foglalt[helyszam - 1] == true)
+            {
+                Console.WriteLine("Hiba! A hely már foglalt.");
+                return;
+            }
+            else
+            {
+                Foglalt[helyszam - 1] = true;
+                Console.WriteLine($"{helyszam}. hely lefoglalva. A hely ára: {HelyAra(helyszam)} Ft");
+            }
         }
 
         // 3. FELADAT – 20 pont
