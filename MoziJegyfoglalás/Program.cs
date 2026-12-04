@@ -84,6 +84,7 @@ namespace MoziJegyfoglalás
                     Console.WriteLine($"{i+1} hely: O   Ára: {HelyAra(i + 1)} Ft");
                 }
             }
+            Console.ReadLine();
         }
 
         // 2. FELADAT – 25 pont
@@ -106,6 +107,7 @@ namespace MoziJegyfoglalás
                 Foglalt[helyszam - 1] = true;
                 Console.WriteLine($"{helyszam}. hely lefoglalva. A hely ára: {HelyAra(helyszam)} Ft");
             }
+            Console.ReadLine();
         }
 
         // 3. FELADAT – 20 pont
@@ -128,6 +130,7 @@ namespace MoziJegyfoglalás
                 Foglalt [helyszam - 1] |= false;
                 Console.WriteLine($"{helyszam}. hely sikersen lemondva.");
             }
+            Console.ReadLine();
 
         }
 
@@ -155,13 +158,28 @@ namespace MoziJegyfoglalás
             Console.WriteLine($"Szabad helyek száma: {sz}    Foglalt helyek száma: {f}");
             Console.WriteLine($"Bevétel: {osszeg} Ft");
             Console.WriteLine($"Kihasználtság: {f/20*100}");
+            Console.ReadLine();
         }
 
         // 5. FELADAT – 15 pont
         private static void ElsoSzabadHely()
         {
             Console.WriteLine("TODO: a legkisebb számú szabad hely megkeresése.");
-
+            bool vanSzabad = false;
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                if (Foglalt[i] == false)
+                {
+                    Console.WriteLine($"Az első szabad hely: {i + 1}");
+                    vanSzabad = true;
+                    return;
+                }
+            }
+            if (vanSzabad == false)
+            {
+                Console.WriteLine("Nincs szabad hely.");
+            }
+            Console.ReadLine();
         }
 
     }
