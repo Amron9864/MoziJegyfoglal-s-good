@@ -71,7 +71,17 @@ namespace MoziJegyfoglalás
             Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
             for (int i = 0; i < Foglalt.Length; i++)
             {
-
+                
+                
+                if (Foglalt[i] == true)
+                {
+                    Console.WriteLine($"{i+1} hely: X   Ára: {HelyAra(i+1)} Ft");
+                    
+                }
+                else
+                {
+                    Console.WriteLine($"{i+1} hely: O   Ára: {HelyAra(i + 1)} Ft");
+                }
             }
         }
 
