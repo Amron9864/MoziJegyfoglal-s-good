@@ -111,12 +111,30 @@ namespace MoziJegyfoglalás
         private static void Lemondas()
         {
             Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            int helyszam = SzamBekeres("Kérem a helyszámot: ");
+            if (helyszam > 20 || helyszam < 1)
+            {
+                Console.WriteLine("Hiba! 1 és 20 közötti számot kell megadni.");
+                return;
+            }
+            if (Foglalt[helyszam - 1] == false)
+            {
+                Console.WriteLine("Hiba! A hely még szabad.");
+                return;
+            }
+            else
+            {
+                Foglalt [helyszam - 1] |= false;
+                Console.WriteLine($"{helyszam}. hely sikersen lemondva.");
+            }
+
         }
 
         // 4. FELADAT – 25 pont
         private static void Statisztika()
         {
             Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
+
         }
 
         // 5. FELADAT – 15 pont
