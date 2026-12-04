@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -134,13 +135,33 @@ namespace MoziJegyfoglalás
         private static void Statisztika()
         {
             Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
-
+            int sz = 0;
+            int f = 0;
+            int osszeg = 0;
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                
+                if (Foglalt[i] == true)
+                {
+                    f += 1;
+                    osszeg += HelyAra(i+1);
+                }
+                else
+                {
+                    sz += 1;
+                }
+            }
+            
+            Console.WriteLine($"Szabad helyek száma: {sz}    Foglalt helyek száma: {f}");
+            Console.WriteLine($"Bevétel: {osszeg} Ft");
+            Console.WriteLine($"Kihasználtság: {f/20*100}");
         }
 
         // 5. FELADAT – 15 pont
         private static void ElsoSzabadHely()
         {
             Console.WriteLine("TODO: a legkisebb számú szabad hely megkeresése.");
+
         }
 
     }
